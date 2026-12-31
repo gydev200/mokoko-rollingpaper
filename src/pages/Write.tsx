@@ -1,6 +1,6 @@
 import PageHeader from '../components/PageHeader'
 import DesignPicker from '../components/DesignPicker'
-import { artOf, type DesignId } from '../lib/designs'
+import { artOf, themeOf, type DesignId } from '../lib/designs'
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import LetterPaper, { MAX_LENGTH } from '../components/LetterPaper'
 import PromptChips from '../components/PromptChips'
@@ -82,8 +82,7 @@ export default function Write() {
       </p>
 
       {me.writable ? (
-        <form className="card space-y-3" onSubmit={submit}>
-          <img className="art h-32" src={artOf(design)} alt="" />
+        <form className="card themed space-y-3" style={themeOf(design)} onSubmit={submit}>
           <DesignPicker value={design} onChange={setDesign} />
           <label className="block text-sm font-bold">
             To. 받는 사람
@@ -96,7 +95,7 @@ export default function Write() {
             </select>
           </label>
           <PromptChips onPick={(p) => setBody((b) => clampChars(b ? `${b}\n${p}\n` : `${p}\n`, MAX_LENGTH))} />
-          <LetterPaper label="편지 내용" value={body} onChange={setBody} />
+          <LetterPaper label="편지 내용" value={body} onChange={setBody} art={artOf(design)} />
           <p className="text-right font-bold">From. {me.name}</p>
           <p className="text-xs">
             받는 분에게 욕설, 비방하는 말은 작성해도 전달이 되지 않을 수 있습니다. 욕설이 감지된 편지는 운영자가 일부 확인할 수 있어요.
