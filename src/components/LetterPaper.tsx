@@ -1,11 +1,12 @@
+import type { CSSProperties } from 'react'
 import { clampChars, countChars } from '../lib/errors'
 
 export const MAX_LENGTH = 500
 
-export default function LetterPaper({ value, onChange, label, art }: { value: string; onChange: (v: string) => void; label: string; art?: string }) {
+export default function LetterPaper({ value, onChange, label, art, style }: { value: string; onChange: (v: string) => void; label: string; art?: string; style?: CSSProperties }) {
   return (
     <div>
-      <div className={art ? 'overflow-hidden rounded-xl border-2 border-(--t-edge) bg-(--t-field) shadow-lg' : ''}>
+      <div className={art ? 'themed overflow-hidden rounded-xl border-2 shadow-lg' : ''} style={style}>
         <textarea
           aria-label={label}
           className={`field lined min-h-52 resize-y ${art ? 'rounded-none border-0' : ''}`}

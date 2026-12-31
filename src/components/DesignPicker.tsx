@@ -15,11 +15,11 @@ export default function DesignPicker({ value, onChange }: { value: DesignId; onC
               onChange={() => onChange(d.id)}
             />
             <img
-              className="aspect-[4/3] w-full rounded-lg border-2 border-transparent object-cover peer-checked:shadow-lg peer-focus-visible:outline-2"
+              className="aspect-[4/3] w-full rounded-lg border-2 border-transparent object-cover peer-checked:border-stamp peer-checked:shadow-lg peer-focus-visible:outline-2"
               src={artOf(d.id)}
               alt=""
             />
-            <span className="mt-1 block">{d.label}</span>
+            <span className="mt-1 block peer-checked:font-bold peer-checked:text-stamp">{d.label}</span>
           </label>
         ))}
       </div>

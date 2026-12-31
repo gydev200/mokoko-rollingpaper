@@ -2,11 +2,10 @@ import PageHeader from '../components/PageHeader'
 import DesignPicker from '../components/DesignPicker'
 import { artOf, themeOf, type DesignId } from '../lib/designs'
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
-import LetterPaper, { MAX_LENGTH } from '../components/LetterPaper'
-import PromptChips from '../components/PromptChips'
+import LetterPaper from '../components/LetterPaper'
 import SentList from '../components/SentList'
 import { deleteLetter, listRecipients, mySent, publicStats, sendLetter, updateLetter } from '../lib/api'
-import { clampChars, codeOf, errorMessage, formatKst } from '../lib/errors'
+import { codeOf, errorMessage, formatKst } from '../lib/errors'
 import { useMe } from '../lib/useMe'
 import type { Recipient, SentLetter } from '../lib/types'
 
@@ -82,7 +81,7 @@ export default function Write() {
       </p>
 
       {me.writable ? (
-        <form className="card themed space-y-3" style={themeOf(design)} onSubmit={submit}>
+        <form className="card space-y-3" onSubmit={submit}>
           <DesignPicker value={design} onChange={setDesign} />
           <label className="block text-sm font-bold">
             To. 받는 사람
@@ -94,8 +93,7 @@ export default function Write() {
               ))}
             </select>
           </label>
-          <PromptChips onPick={(p) => setBody((b) => clampChars(b ? `${b}\n${p}\n` : `${p}\n`, MAX_LENGTH))} />
-          <LetterPaper label="편지 내용" value={body} onChange={setBody} art={artOf(design)} />
+          <LetterPaper label="편지 내용" value={body} onChange={setBody} art={artOf(design)} style={themeOf(design)} />
           <p className="text-right font-bold">From. {me.name}</p>
           <p className="text-xs">
             받는 분에게 욕설, 비방하는 말은 작성해도 전달이 되지 않을 수 있습니다. 욕설이 감지된 편지는 운영자가 일부 확인할 수 있어요.

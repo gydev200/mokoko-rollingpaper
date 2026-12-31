@@ -66,13 +66,13 @@ test('sends a letter once with invite code auth and clears the paper', async () 
   await screen.findByText(/17통/)
   await screen.findByText('모코 (부캐)')
   await userEvent.selectOptions(screen.getByLabelText('To. 받는 사람'), 'all')
-  await userEvent.click(screen.getByText('고마웠던 순간'))
+  await userEvent.type(screen.getByLabelText('편지 내용'), '고마웠어')
   await userEvent.click(screen.getByLabelText('별빛 밤하늘'))
   await userEvent.dblClick(screen.getByText('우체통에 넣기'))
   await waitFor(() => expect((screen.getByLabelText('편지 내용') as HTMLTextAreaElement).value).toBe(''))
   expect(calls('send_letter')).toHaveLength(1)
   expect(calls('send_letter')[0][1]).toEqual({
-    p_invite_code: 'CODE', p_pin: '1234', p_to: null, p_body: '고마웠던 순간\n', p_design: 'stars',
+    p_invite_code: 'CODE', p_pin: '1234', p_to: null, p_body: '고마웠어', p_design: 'stars',
   })
 })
 

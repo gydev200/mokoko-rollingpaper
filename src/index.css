@@ -31,11 +31,8 @@ body {
   .themed { background: var(--t-paper); color: var(--t-ink); border-color: var(--t-edge); transition: background-color .25s, color .25s, border-color .25s; }
   .themed .field, .themed .btn-ghost { background-color: var(--t-field); color: var(--t-ink); border-color: var(--t-edge); }
   .themed .lined { background-image: repeating-linear-gradient(transparent 0 calc(2rem - 1px), var(--t-line) calc(2rem - 1px) 2rem); }
-  .themed .btn { background-image: linear-gradient(var(--t-btn1), var(--t-btn2)); color: var(--t-btntext); border-color: var(--t-edge); }
-  .themed input:checked ~ span { color: var(--t-accent); font-weight: 700; }
   .art { @apply w-full rounded-xl object-cover object-[center_75%]; }
 }
 
 /* 레이어 밖에 둬야 Tailwind 유틸리티(border-transparent 등)보다 우선한다. */
-.themed input:checked + img { border-color: var(--t-accent); }
 .themed .lined:focus { outline: 2px solid var(--t-accent); outline-offset: -2px; }
