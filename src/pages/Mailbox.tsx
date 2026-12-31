@@ -1,5 +1,6 @@
+import PageHeader from '../components/PageHeader'
 import { useCallback, useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import PaperBoard from '../components/PaperBoard'
 import { inboxCount, myInbox } from '../lib/api'
 import { codeOf, errorMessage, formatKst } from '../lib/errors'
 import { useMe } from '../lib/useMe'
@@ -28,31 +29,16 @@ export default function Mailbox() {
 
   if (!session || !me) return <p className="pt-10 text-center">{meError || '불러오는 중…'}</p>
 
-  const section = (title: string, list: InboxLetter[], art: string) =>
-    list.length > 0 && (
-      <section className="space-y-3">
-        <h2 className="font-bold text-gold">{title}</h2>
-        {list.map((l) => (
-          <article key={l.id} className="card space-y-2">
-            <img className="art h-28" src={art} alt="" />
-            <p className="whitespace-pre-wrap break-words leading-8">{l.body}</p>
-            <p className="text-right text-sm">from {l.fromName}</p>
-          </article>
-        ))}
-      </section>
-    )
-
   return (
     <>
-      <header className="flex items-end justify-between">
-        <h1 className="title">{me.name}님의 편지함</h1>
-        <Link to="/write" className="btn-ghost">편지 쓰기</Link>
-      </header>
+      <PageHeader title={`${me.name}님의 편지함`} to="/write" linkText="편지 쓰기" />
       {letters ? (
         <>
-          {letters.length === 0 && <p className="card text-center">도착한 편지가 없어요.</p>}
-          {section('길드 전체에게', letters.filter((l) => l.toAll), '/art/stars.webp')}
-          {section('나에게 온 편지', letters.filter((l) => !l.toAll), '/art/snow.webp')}
+          {letters.length === 0 ? (
+            <p className="card text-center">도착한 편지가 없어요.</p>
+          ) : (
+            <PaperBoard name={me.name} letters={letters} />
+          )}
         </>
       ) : (
         <div className="card space-y-3 text-center">

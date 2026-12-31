@@ -1,5 +1,5 @@
+import PageHeader from '../components/PageHeader'
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
 import LetterPaper, { MAX_LENGTH } from '../components/LetterPaper'
 import PromptChips from '../components/PromptChips'
 import SentList from '../components/SentList'
@@ -72,11 +72,8 @@ export default function Write() {
 
   return (
     <>
-      <header className="flex items-end justify-between">
-        <h1 className="title">{me.name}님의 편지지</h1>
-        <Link to="/mailbox" className="btn-ghost">내 편지함</Link>
-      </header>
-      <p className="text-sm">
+      <PageHeader title={`${me.name}님의 편지지`} to="/mailbox" linkText="내 편지함" />
+      <p className="rounded-xl border border-edge/40 bg-white/10 px-4 py-3 text-center text-sm">
         {formatKst(me.writeCloseAt)}까지 쓸 수 있고, {formatKst(me.revealAt)}에 함께 열어요.
         {total !== null && ` 지금까지 길드에 ${total}통이 모였어요.`}
       </p>

@@ -10,7 +10,10 @@
 }
 
 body {
-  background: linear-gradient(180deg, #13243d 0%, #1f4d59 100%) fixed #13243d;
+  background:
+    radial-gradient(1.5px 1.5px at 20% 30%, #fff9 50%, transparent 51%) 0 0 / 140px 170px,
+    radial-gradient(1px 1px at 70% 60%, #fff7 50%, transparent 51%) 0 0 / 110px 130px,
+    linear-gradient(180deg, #13243d 0%, #1f4d59 100%) fixed #13243d;
   color: var(--color-paper);
   font-family: system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
   word-break: keep-all;

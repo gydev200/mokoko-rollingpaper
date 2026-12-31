@@ -91,3 +91,18 @@ test('redirects to the entrance without a session', async () => {
   open('/write')
   expect(await screen.findByLabelText('초대 코드')).toBeTruthy()
 })
+
+test('shows received letters on one board and opens a letter', async () => {
+  signedIn()
+  replies.my_inbox_count = ok({ total: 2, revealed: true })
+  replies.my_inbox = ok([
+    { id: '1', from_name: '모코', body: '모두 고마워', created_at: '', to_all: true },
+    { id: '2', from_name: '잎새', body: '너에게', created_at: '', to_all: false },
+  ])
+  open('/mailbox')
+  await screen.findByText('길드 모두에게')
+  await userEvent.click(screen.getByText('너에게'))
+  expect(screen.getByRole('dialog', { name: '잎새의 편지' })).toBeTruthy()
+  await userEvent.click(screen.getByText('닫기'))
+  expect(screen.queryByRole('dialog')).toBeNull()
+})
