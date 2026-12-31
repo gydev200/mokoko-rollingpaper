@@ -1,4 +1,6 @@
 import PageHeader from '../components/PageHeader'
+import DesignPicker from '../components/DesignPicker'
+import { artOf, type DesignId } from '../lib/designs'
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import LetterPaper, { MAX_LENGTH } from '../components/LetterPaper'
 import PromptChips from '../components/PromptChips'
@@ -17,6 +19,7 @@ export default function Write() {
   const [total, setTotal] = useState<number | null>(null)
   const [to, setTo] = useState('')
   const [body, setBody] = useState('')
+  const [design, setDesign] = useState<DesignId>('snow')
   const [notice, setNotice] = useState('')
   const [busy, setBusy] = useState(false)
   const sending = useRef(false)
@@ -62,7 +65,7 @@ export default function Write() {
     if (!body.trim()) return setNotice(errorMessage('empty'))
     sending.current = true
     setBusy(true)
-    const ok = await change(() => sendLetter(session, to === ALL ? null : to, body), '우체통에 넣었어요 💌')
+    const ok = await change(() => sendLetter(session, to === ALL ? null : to, body, design), '우체통에 넣었어요 💌')
     if (ok) setBody('')
     sending.current = false
     setBusy(false)
@@ -80,7 +83,8 @@ export default function Write() {
 
       {me.writable ? (
         <form className="card space-y-3" onSubmit={submit}>
-          <img className="art h-32" src="/art/snow.webp" alt="" />
+          <img className="art h-32" src={artOf(design)} alt="" />
+          <DesignPicker value={design} onChange={setDesign} />
           <label className="block text-sm font-bold">
             To. 받는 사람
             <select className="field mt-1" value={to} onChange={(e) => setTo(e.target.value)}>

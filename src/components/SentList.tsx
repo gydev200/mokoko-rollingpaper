@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { SentLetter } from '../lib/types'
 import LetterPaper from './LetterPaper'
+import { artOf } from '../lib/designs'
 
 const STATUS = { delivered: '전달됨', checking: '확인 중이에요', not_delivered: '전달되지 않았어요' }
 
@@ -42,6 +43,7 @@ export default function SentList({ letters, canEdit, onUpdate, onDelete }: Props
             </>
           ) : (
             <>
+              <img className="art h-20" src={artOf(l.design)} alt="" />
               <p className="whitespace-pre-wrap break-words">{l.body}</p>
               {canEdit && (
                 <div className="flex justify-end gap-2">

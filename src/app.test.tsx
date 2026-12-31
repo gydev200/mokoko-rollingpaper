@@ -67,11 +67,12 @@ test('sends a letter once with invite code auth and clears the paper', async () 
   await screen.findByText('모코 (부캐)')
   await userEvent.selectOptions(screen.getByLabelText('To. 받는 사람'), 'all')
   await userEvent.click(screen.getByText('고마웠던 순간'))
+  await userEvent.click(screen.getByLabelText('별빛 밤하늘'))
   await userEvent.dblClick(screen.getByText('우체통에 넣기'))
   await waitFor(() => expect((screen.getByLabelText('편지 내용') as HTMLTextAreaElement).value).toBe(''))
   expect(calls('send_letter')).toHaveLength(1)
   expect(calls('send_letter')[0][1]).toEqual({
-    p_invite_code: 'CODE', p_pin: '1234', p_to: null, p_body: '고마웠던 순간\n',
+    p_invite_code: 'CODE', p_pin: '1234', p_to: null, p_body: '고마웠던 순간\n', p_design: 'stars',
   })
 })
 
@@ -96,8 +97,8 @@ test('shows received letters on one board and opens a letter', async () => {
   signedIn()
   replies.my_inbox_count = ok({ total: 2, revealed: true })
   replies.my_inbox = ok([
-    { id: '1', from_name: '모코', body: '모두 고마워', created_at: '', to_all: true },
-    { id: '2', from_name: '잎새', body: '너에게', created_at: '', to_all: false },
+    { id: '1', from_name: '모코', body: '모두 고마워', created_at: '', to_all: true, design: 'stars' },
+    { id: '2', from_name: '잎새', body: '너에게', created_at: '', to_all: false, design: 'wish' },
   ])
   open('/mailbox')
   await screen.findByText('길드 모두에게')

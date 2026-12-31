@@ -10,11 +10,11 @@ grant select on fx to anon;
 
 do $$
 declare
-  a text; b text; c text; n text; a_id uuid; b_id uuid; r jsonb; lid uuid;
+  a text; b text; c text; n text; a_id uuid; b_id uuid; c_id uuid; r jsonb; lid uuid;
 begin
   select code, id into a, a_id from fx where name='T-A';
   select code, id into b, b_id from fx where name='T-B';
-  select code into c from fx where name='T-C';
+  select code, id into c, c_id from fx where name='T-C';
   select code into n from fx where name='T-NOPIN';
 
   assert length(a) = 10, 'invite length';
@@ -40,6 +40,13 @@ begin
   assert send_letter(a,'1234',a_id, '나에게')->>'code' = 'forbidden';
   assert send_letter(a,'1234',gen_random_uuid(), 'x')->>'code' = 'not_found';
   assert jsonb_array_length(list_recipients(a,'1234')->'data') = 3;
+
+  assert (select design = 'snow' from letters where id = lid);
+  r := send_letter(a,'1234',c_id,'카드','stars');
+  assert (select design = 'stars' from letters where id = (r->'data'->>'id')::uuid);
+  r := send_letter(a,'1234',c_id,'카드2','<script>');
+  assert (select design = 'snow' from letters where id = (r->'data'->>'id')::uuid);
+  delete from letters where to_member = c_id;
 
   perform update_letter(a,'1234',lid,'테스트욕 있음');
   assert (select review_state = 'pending' from letters where id = lid);
