@@ -25,7 +25,9 @@ body {
   .btn { @apply rounded-xl border border-[#fff0c4] bg-linear-to-b from-[#f7dc99] to-[#d9a94f] px-4 py-3 text-base font-extrabold text-ink shadow-lg disabled:opacity-40; }
   .btn-ghost { @apply rounded-lg border border-edge bg-paper px-3 py-2 text-sm text-ink; }
   .field { @apply w-full rounded-lg border border-edge bg-white/70 px-3 py-3 text-base text-ink; }
-  .lined { line-height: 2rem; background-image: repeating-linear-gradient(transparent 0 calc(2rem - 1px), #e3d2ab calc(2rem - 1px) 2rem); background-attachment: local; background-position-y: 0.75rem; }
+  .lined { line-height: 2rem; background-image: repeating-linear-gradient(transparent 0 calc(2rem - 1px), #e3d2ab calc(2rem - 1px) 2rem); background-attachment: local; }
+  /* 입력칸은 위 여백(py-3)만큼 줄을 내려야 글자와 맞는다. 문단에는 여백이 없어 내리지 않는다. */
+  textarea.lined { background-position-y: 0.75rem; }
   .themed { background: var(--t-paper); color: var(--t-ink); border-color: var(--t-edge); transition: background-color .25s, color .25s, border-color .25s; }
   .themed .field, .themed .btn-ghost { background-color: var(--t-field); color: var(--t-ink); border-color: var(--t-edge); }
   .themed .lined { background-image: repeating-linear-gradient(transparent 0 calc(2rem - 1px), var(--t-line) calc(2rem - 1px) 2rem); }

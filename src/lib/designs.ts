@@ -12,15 +12,6 @@ export const DESIGNS = [
 export type DesignId = (typeof DESIGNS)[number]['id']
 
 export const artOf = (design: string) => `/art/${DESIGNS.some((d) => d.id === design) ? design : 'snow'}.webp`
-export const paperOf = (design: string) =>
-  ({
-    stars: 'bg-[#1d3158] text-paper',
-    snowman: 'bg-[#f4e3c4] text-ink',
-    wish: 'bg-[#fbf0d4] text-ink',
-    lantern: 'bg-[#f7dfb4] text-ink',
-    sunrise: 'bg-[#f6e3ea] text-ink',
-  })[design] ?? 'bg-paper text-ink'
-
 /** 편지지 전체에 입히는 색. [바탕, 글자, 테두리, 입력칸, 줄, 강조, 버튼 위, 버튼 아래, 버튼 글자] */
 const THEMES: Record<DesignId, string[]> = {
   snow: ['#eef4f8', '#27415a', '#a9c3d6', '#fbfdff', '#cfdfea', '#2f6f9f', '#ffffff', '#b9d6ea', '#1d3a55'],
@@ -32,5 +23,5 @@ const THEMES: Record<DesignId, string[]> = {
 }
 const VARS = ['--t-paper', '--t-ink', '--t-edge', '--t-field', '--t-line', '--t-accent', '--t-btn1', '--t-btn2', '--t-btntext']
 
-export const themeOf = (design: DesignId) =>
-  Object.fromEntries(THEMES[design].map((v, i) => [VARS[i], v])) as CSSProperties
+export const themeOf = (design: string) =>
+  Object.fromEntries((THEMES[design as DesignId] ?? THEMES.snow).map((v, i) => [VARS[i], v])) as CSSProperties
