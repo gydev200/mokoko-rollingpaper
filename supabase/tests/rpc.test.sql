@@ -46,6 +46,10 @@ begin
   assert (select design = 'stars' from letters where id = (r->'data'->>'id')::uuid);
   r := send_letter(a,'1234',c_id,'카드2','<script>');
   assert (select design = 'snow' from letters where id = (r->'data'->>'id')::uuid);
+  r := send_letter(a,'1234',c_id,'사진','snow','data:image/jpeg;base64,AAAA');
+  assert (select photo = 'data:image/jpeg;base64,AAAA' from letters where id = (r->'data'->>'id')::uuid);
+  assert send_letter(a,'1234',c_id,'x','snow','https://example.com/a.jpg')->>'code' = 'bad_photo';
+  assert send_letter(a,'1234',c_id,'x','snow','data:image/jpeg;base64,' || repeat('A',200000))->>'code' = 'bad_photo';
   delete from letters where to_member = c_id;
 
   perform update_letter(a,'1234',lid,'테스트욕 있음');

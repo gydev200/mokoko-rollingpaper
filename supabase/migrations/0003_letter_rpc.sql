@@ -1,3 +1,4 @@
+drop function if exists public.send_letter(text, text, uuid, text, text, text);
 drop function if exists public.send_letter(text, text, uuid, text, text);
 
 create or replace function private.flag_terms(p_body text) returns text[] language sql stable

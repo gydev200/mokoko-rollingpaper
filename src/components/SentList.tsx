@@ -45,6 +45,7 @@ export default function SentList({ letters, canEdit, onUpdate, onDelete }: Props
             <>
               <img className="art h-20" src={artOf(l.design)} alt="" />
               <p className="whitespace-pre-wrap break-words">{l.body}</p>
+              {l.photo && <img className="h-20 w-20 rounded-md object-cover" src={l.photo} alt="첨부한 사진" />}
               {canEdit && (
                 <div className="flex justify-end gap-2">
                   <button className="btn-ghost" onClick={() => setEditing({ id: l.id, body: l.body })}>수정</button>

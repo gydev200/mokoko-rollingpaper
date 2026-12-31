@@ -2,6 +2,7 @@
 alter table public.letters add column if not exists design text not null default 'snow'
   check (design in ('snow','stars','snowman','wish','lantern','sunrise'));
 
+drop function if exists public.send_letter(text, text, uuid, text, text, text);
 drop function if exists public.send_letter(text, text, uuid, text);
 
 create or replace function public.send_letter(p_invite_code text, p_pin text, p_to uuid, p_body text, p_design text default 'snow') returns jsonb

@@ -17,5 +17,6 @@ export type SentLetter = {
   createdAt: string
   status: 'delivered' | 'checking' | 'not_delivered'
   design: string
+  photo: string | null
 }
-export type InboxLetter = { id: string; fromName: string; body: string; createdAt: string; toAll: boolean; design: string }
+export type InboxLetter = { id: string; fromName: string; body: string; createdAt: string; toAll: boolean; design: string; photo: string | null }

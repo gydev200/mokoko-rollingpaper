@@ -16,6 +16,7 @@ const MESSAGES: Record<string, string> = {
   forbidden: '할 수 없는 작업이에요.',
   empty: '편지 내용을 적어 주세요.',
   too_long: '편지는 500자까지예요.',
+  bad_photo: '사진을 넣을 수 없어요. 다른 사진을 골라 주세요.',
   closed: '편지 쓰기가 마감됐어요.',
   not_revealed: '아직 편지를 열 수 없어요.',
 }

@@ -1,5 +1,6 @@
 import PageHeader from '../components/PageHeader'
 import DesignPicker from '../components/DesignPicker'
+import PhotoPicker from '../components/PhotoPicker'
 import { artOf, themeOf, type DesignId } from '../lib/designs'
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import LetterPaper from '../components/LetterPaper'
@@ -19,6 +20,7 @@ export default function Write() {
   const [to, setTo] = useState('')
   const [body, setBody] = useState('')
   const [design, setDesign] = useState<DesignId>('snow')
+  const [photo, setPhoto] = useState<string | null>(null)
   const [notice, setNotice] = useState('')
   const [busy, setBusy] = useState(false)
   const sending = useRef(false)
@@ -64,8 +66,11 @@ export default function Write() {
     if (!body.trim()) return setNotice(errorMessage('empty'))
     sending.current = true
     setBusy(true)
-    const ok = await change(() => sendLetter(session, to === ALL ? null : to, body, design), '우체통에 넣었어요 💌')
-    if (ok) setBody('')
+    const ok = await change(() => sendLetter(session, to === ALL ? null : to, body, design, photo), '우체통에 넣었어요 💌')
+    if (ok) {
+      setBody('')
+      setPhoto(null)
+    }
     sending.current = false
     setBusy(false)
   }
@@ -94,6 +99,7 @@ export default function Write() {
             </select>
           </label>
           <LetterPaper label="편지 내용" value={body} onChange={setBody} art={artOf(design)} style={themeOf(design)} />
+          <PhotoPicker value={photo} onChange={setPhoto} />
           <p className="text-right font-bold">From. {me.name}</p>
           <p className="text-xs">
             받는 분에게 욕설, 비방하는 말은 작성해도 전달이 되지 않을 수 있습니다. 욕설이 감지된 편지는 운영자가 일부 확인할 수 있어요.

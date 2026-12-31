@@ -6,6 +6,7 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import App from './App'
 import { supabase } from './lib/supabase'
 
+vi.mock('./lib/photo', () => ({ shrinkPhoto: async () => 'data:image/jpeg;base64,AAAA' }))
 vi.mock('./lib/supabase', () => ({ supabase: { rpc: vi.fn() } }))
 
 const rpc = vi.mocked(supabase.rpc) as unknown as ReturnType<typeof vi.fn>
@@ -68,11 +69,13 @@ test('sends a letter once with invite code auth and clears the paper', async () 
   await userEvent.selectOptions(screen.getByLabelText('To. 받는 사람'), 'all')
   await userEvent.type(screen.getByLabelText('편지 내용'), '고마웠어')
   await userEvent.click(screen.getByLabelText('별빛 밤하늘'))
+  await userEvent.upload(screen.getByLabelText('📷 사진 넣기'), new File(['x'], 'a.png', { type: 'image/png' }))
+  await screen.findByAltText('첨부한 사진')
   await userEvent.dblClick(screen.getByText('우체통에 넣기'))
   await waitFor(() => expect((screen.getByLabelText('편지 내용') as HTMLTextAreaElement).value).toBe(''))
   expect(calls('send_letter')).toHaveLength(1)
   expect(calls('send_letter')[0][1]).toEqual({
-    p_invite_code: 'CODE', p_pin: '1234', p_to: null, p_body: '고마웠어', p_design: 'stars',
+    p_invite_code: 'CODE', p_pin: '1234', p_to: null, p_body: '고마웠어', p_design: 'stars', p_photo: 'data:image/jpeg;base64,AAAA',
   })
 })
 

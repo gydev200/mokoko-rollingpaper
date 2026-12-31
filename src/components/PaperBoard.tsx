@@ -25,6 +25,9 @@ export default function PaperBoard({ name, letters }: { name: string; letters: I
                 <span aria-hidden className="absolute -top-2 left-1/2 -translate-x-1/2 text-lg">{PINS[i % PINS.length]}</span>
                 <img className="mb-2 aspect-[4/3] w-full rounded object-cover" src={artOf(l.design)} alt="" />
                 {l.toAll && <span className="mb-1 block text-xs font-bold text-(--t-accent)">길드 모두에게</span>}
+                {l.photo && (
+                  <img className="mx-auto mb-2 h-20 w-20 rotate-3 border-4 border-white object-cover shadow-md" src={l.photo} alt="첨부한 사진" />
+                )}
                 <span className="line-clamp-8 whitespace-pre-wrap break-words">{l.body}</span>
                 <span className="mt-2 block text-right text-xs font-bold">from {l.fromName}</span>
               </button>
@@ -44,6 +47,7 @@ export default function PaperBoard({ name, letters }: { name: string; letters: I
           >
             <img className="art mb-3" src={artOf(current.design)} alt="" />
             <p className="lined whitespace-pre-wrap break-words">{current.body}</p>
+            {current.photo && <img className="mx-auto mt-3 max-h-64 border-8 border-white object-contain shadow-lg" src={current.photo} alt="첨부한 사진" />}
             <p className="mt-3 text-right font-bold">from {current.fromName}</p>
             <button type="button" className="btn-ghost mt-4 w-full" onClick={() => setOpen(null)}>닫기</button>
           </div>
