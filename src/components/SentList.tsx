@@ -25,7 +25,7 @@ export default function SentList({ letters, canEdit, onUpdate, onDelete }: Props
   if (letters.length === 0) return null
   return (
     <section className="space-y-3">
-      <h2 className="font-bold">내가 보낸 편지 {letters.length}통</h2>
+      <h2 className="font-bold text-gold">내가 보낸 편지 {letters.length}통</h2>
       {letters.map((l) => (
         <article key={l.id} className="card space-y-2">
           <p className="flex justify-between text-sm">

@@ -72,10 +72,10 @@ export default function Enter() {
 
   return (
     <>
-      <header className="pt-8 text-center">
-        <p className="text-4xl" aria-hidden>🌱</p>
-        <h1 className="mt-2 text-2xl font-bold">모코코 연말 우체통</h1>
-        <p className="mt-1 text-sm">올해도 같이해서 고마웠어</p>
+      <header>
+        <h1>
+          <img className="art border-2 border-edge shadow-xl" src="/art/hero.webp" alt="자라나는 모코코 연말 롤링페이퍼" />
+        </h1>
       </header>
 
       {!code && (
@@ -104,7 +104,7 @@ export default function Enter() {
         </form>
       )}
 
-      {error && <p role="alert" className="text-center text-sm text-stamp">{error}</p>}
+      {error && <p role="alert" className="text-center text-sm text-gold">{error}</p>}
     </>
   )
 }

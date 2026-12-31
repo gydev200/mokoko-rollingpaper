@@ -73,7 +73,7 @@ export default function Write() {
   return (
     <>
       <header className="flex items-end justify-between">
-        <h1 className="text-xl font-bold">{me.name}님의 편지지</h1>
+        <h1 className="title">{me.name}님의 편지지</h1>
         <Link to="/mailbox" className="btn-ghost">내 편지함</Link>
       </header>
       <p className="text-sm">
@@ -83,8 +83,9 @@ export default function Write() {
 
       {me.writable ? (
         <form className="card space-y-3" onSubmit={submit}>
-          <label className="block text-sm">
-            받는 사람
+          <img className="art h-32" src="/art/snow.webp" alt="" />
+          <label className="block text-sm font-bold">
+            To. 받는 사람
             <select className="field mt-1" value={to} onChange={(e) => setTo(e.target.value)}>
               <option value="" disabled>골라 주세요</option>
               <option value={ALL}>길드 전체</option>
@@ -95,16 +96,20 @@ export default function Write() {
           </label>
           <PromptChips onPick={(p) => setBody((b) => clampChars(b ? `${b}\n${p}\n` : `${p}\n`, MAX_LENGTH))} />
           <LetterPaper label="편지 내용" value={body} onChange={setBody} />
+          <p className="text-right font-bold">From. {me.name}</p>
           <p className="text-xs">
             받는 분에게 욕설, 비방하는 말은 작성해도 전달이 되지 않을 수 있습니다. 욕설이 감지된 편지는 운영자가 일부 확인할 수 있어요.
           </p>
           <button className="btn w-full" disabled={busy}>우체통에 넣기</button>
         </form>
       ) : (
-        <p className="card text-center">편지 쓰기가 마감됐어요.</p>
+        <div className="card space-y-3 text-center">
+          <img className="art" src="/art/lantern.webp" alt="" />
+          <p>편지 쓰기가 마감됐어요.</p>
+        </div>
       )}
 
-      {notice && <p role="status" className="text-center text-sm text-stamp">{notice}</p>}
+      {notice && <p role="status" className="text-center text-sm text-gold">{notice}</p>}
 
       <SentList
         letters={sent}

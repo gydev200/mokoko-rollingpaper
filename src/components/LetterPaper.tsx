@@ -7,7 +7,7 @@ export default function LetterPaper({ value, onChange, label }: { value: string;
     <div>
       <textarea
         aria-label={label}
-        className="field min-h-48 resize-y bg-paper leading-8"
+        className="field lined min-h-52 resize-y"
         value={value}
         onChange={(e) => onChange(clampChars(e.target.value, MAX_LENGTH))}
       />
