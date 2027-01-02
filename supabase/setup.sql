@@ -38,8 +38,8 @@ alter table public.bad_words enable row level security;
 revoke all on public.members, public.letters, public.settings, public.bad_words from public, anon, authenticated;
 
 insert into public.settings(key, value) values
-  ('reveal_at', '2027-01-01T00:00:00+09:00'),
-  ('write_close_at', '2026-12-31T22:00:00+09:00')
+  ('reveal_at', '2027-01-11T09:00:00+09:00'),
+  ('write_close_at', '2027-01-10T22:00:00+09:00')
 on conflict (key) do nothing;
 
 create or replace function private.ok(data jsonb) returns jsonb language sql immutable

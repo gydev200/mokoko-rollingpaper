@@ -1,8 +1,9 @@
 # 모코코 연말 롤링페이퍼
 
-작성 마감 2026-12-31 22:00, 공개 2027-01-01 00:00 (KST). 값은 `settings` 테이블에 있다.
+작성 마감 2027-01-10(일) 22:00, 공개 2027-01-11(월) 09:00 (KST). 값은 `settings` 테이블에 있다.
+이미 예전 `setup.sql`을 실행한 DB는 `supabase/upgrade.sql`을 한 번 실행한다.
 
-## 오늘 밤 10시 오픈 순서
+## 오픈 순서
 1. Supabase 프로젝트 만들기 (Seoul).
 2. SQL Editor에 `supabase/setup.sql` 전체를 붙여 넣고 실행.
 3. `supabase/seed/seed.example.sql`의 1~3번을 채워 실행.

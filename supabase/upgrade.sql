@@ -115,3 +115,7 @@ end $$;
 
 revoke execute on function public.send_letter(text,text,uuid,text,text,text) from public, anon, authenticated;
 grant execute on function public.send_letter(text,text,uuid,text,text,text) to anon;
+
+-- 새 일정: 작성 마감 2027-01-10(일) 22:00, 공개 2027-01-11(월) 09:00 KST
+update public.settings set value = '2027-01-10T22:00:00+09:00' where key = 'write_close_at';
+update public.settings set value = '2027-01-11T09:00:00+09:00' where key = 'reveal_at';
